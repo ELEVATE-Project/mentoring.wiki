@@ -13,7 +13,7 @@ You can create Migrations inside the migration folder.
 
 Each service has a modules folder within which you can find a migration folder for creating a migration. If this migration folder is present in modules,  add the following line in the package.json file:  
 
-"elevate-migrations": "module/migrations/bin/migrations.js"
+`levate-migrations": "module/migrations/bin/migrations.js`
 
 ##How to create a migration file:
 

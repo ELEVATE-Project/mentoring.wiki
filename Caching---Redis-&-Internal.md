@@ -87,3 +87,37 @@ curl --location --request GET 'http://localhost:3001/user/v1/userentity/read?typ
 ```
 In the above, case data will be stored in entity_roles. While creating the cache value is converted into string format using Stringify and in retrieval, it will be parsed to JSON.
 
+
+### Mentor Profile
+
+Mentoring services have mentee and mentor profile data. Mentor profile data will be used by mentees to check their upcoming sessions and the rating of a mentor. Mentor profile data will be utilized by many mentees. Mentor profile data will be used frequently to make sure data is available to all users, mentor's profile data will be cached in Redis cache.
+If a mentor profile is called in mentoring services then it will make a call to users services to get the profile of the mentor. If the mentor profile is found in Redis (hit) then will return profile data and if the mentor profile is not found in the cache (miss) then it will make calls to the database and store that data in the cache and returns profile data of that mentor and if someone request same profile data then it will be served from cache.
+
+Mentors Profile data will be stored in key-value pair format
+
+In profile data, the key will be _id of the mentor. Here is an example: 633f9b9c6cb69b6f89b4a83f
+
+The value will be Profile data.
+
+While creating the cache value is converted into string format using Stringify and in retrieval, it will be parsed to JSON.
+
+## How will Cache data be updated?
+
+### Internal Cache
+
+Multiple micro-services will be running for the same service, when form data gets an update request at that time it will update its data and it will delete the current data from the cache and one message along with the key will be published in Kafka for the rest of the services to delete their internal cache and update with new form version.
+
+### Internal Cache update for Form and Entity
+
+When backend services receive an API call to update form data it will perform an update operation.
+Once the update operation is completed then it before sending a response to a client it will publish one event in Kafka for another microservice of the same instance.
+When an event is published in Kafka it will return a response and the exact event is consumed by other microservices to delete their internal cache.
+After deleting the cache from other microservice when it receives any API call it will check whether a cache is present or not then it creates a cache and send the data to a client.
+
+### Redis Cache
+
+When mentor profile API is called with updated data then data of that particular mentor will be deleted from the global cache and new data will be cached. 
+If Redis memory is full then the least called mentor profile will be deleted and new data will be cached.
+
+See this resource for more information: https://redis.io/docs/manual/eviction/
+

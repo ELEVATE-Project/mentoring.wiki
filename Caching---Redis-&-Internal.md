@@ -21,13 +21,9 @@ Internal and Redis caching is implemented with the help of an npm package called
 1. InternalCache
 
 
-Attempt | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 | #11
---- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |---
-Seconds | 301 | 283 | 290 | 286 | 289 | 285 | 287 | 287 | 272 | 276 | 269
-
- Command | Description |
+ Module | Description |
 | --- | --- |
-| git status | List all new or modified files |
+| RedisConfig | This module has one function which needs to be called at the start of the microservice. To initialize the global Redis client, pass the Redis URL to this function as a parameter. For Ex  |
 | git diff | Show file differences that haven't been staged |
 
 ### Entity

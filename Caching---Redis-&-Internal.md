@@ -59,3 +59,25 @@ Form data will be saved in the below format.
 ```
 
 This data will be part of the meta key in responses. Data is not updated individually when any form gets updated then it will delete the formVersion key and the new query will create cache data in the formVersion key. While creating the cache value is converted into string format using Stringify and in retrieval, it will be parsed to JSON.
+
+
+### Entity
+
+In mentoring services, there are different entities like roles, categories, languages, etc. this information will be required by form services. This data has to be served faster and data will be required with the type of entities such as, roles, categories, etc. all this data will be clubbed into one key and cached this data into the internal cache.
+For example
+```
+curl --location --request GET 'http://localhost:3001/user/v1/userentity/read?type=roles' \
+--header 'X-auth-token: bearer token'
+   "result": [
+       {
+           "value": "DM",
+           "label": "DM"
+       },
+       {
+           "value": "SDM",
+           "label": "SDM"
+       }
+   ]
+```
+In the above, case data will be stored in entity_roles. While creating the cache value is converted into string format using Stringify and in retrieval, it will be parsed to JSON.
+

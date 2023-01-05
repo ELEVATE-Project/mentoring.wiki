@@ -64,10 +64,16 @@ This data will be part of the meta key in responses. Data is not updated individ
 ### Entity
 
 In mentoring services, there are different entities like roles, categories, languages, etc. this information will be required by form services. This data has to be served faster and data will be required with the type of entities such as, roles, categories, etc. all this data will be clubbed into one key and cached this data into the internal cache.
+
 For example
+
 ```
 curl --location --request GET 'http://localhost:3001/user/v1/userentity/read?type=roles' \
 --header 'X-auth-token: bearer token'
+
+```
+
+```
    "result": [
        {
            "value": "DM",

@@ -9,7 +9,22 @@ Migrations are needed when an application needs some pre-loaded data to get star
 
 You can create Migrations inside the migration folder.
 
-Files for migration: Each service has a modules folder within which you can find a migration folder for creating a migration. If this migration folder is present in modules,  add the following line in the package.json file:  
+##Files for migration: 
+Each service has a modules folder within which you can find a migration folder for creating a migration. If this migration folder is present in modules,  add the following line in the package.json file:  
+
+"elevate-migrations": "module/migrations/bin/migrations.js"
+
+##How to create a migration file:
+
+To create a migration, run the following command:
+ 
+ `npm run elevate-migrations create <migration-file-name>`
+
+The migration-file-name should change to the filename after the above command is successfully executed. A command file will be created in src/migrations named <timestamp>-migration-file-name
+For example, 20220726145008-categoryEntity 
+
+Migration for specific operations can be written in <timestamp>-migration-file-name.
+For example, you can create a migration to create an index on a collection, or to update existing data.
 
 
 ## Commands for Migration in Elevate.
@@ -18,7 +33,7 @@ Files for migration: Each service has a modules folder within which you can find
 
 `npm run elevate-migrations create migration-file-name`
 
-### To check migration status
+### To check the migration status
 
 `npm run elevate-migrations status`
 

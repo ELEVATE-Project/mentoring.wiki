@@ -9,13 +9,13 @@ Migrations are needed when an application needs some pre-loaded data to get star
 
 You can create Migrations inside the migration folder.
 
-##Files for migration: 
+## Files for migration: 
 
 Each service has a modules folder within which you can find a migration folder for creating a migration. If this migration folder is present in modules,  add the following line in the package.json file:  
 
 `levate-migrations": "module/migrations/bin/migrations.js`
 
-##How to create a migration file:
+## How to create a migration file:
 
 To create a migration, run the following command:
  

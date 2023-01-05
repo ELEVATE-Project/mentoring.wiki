@@ -1,11 +1,16 @@
 ### What is migration?
 
-Migration is a process in which we can add some data to the Database or design schema of DB setting indexes etc. These are scripts that run before starting the application. It can be also used for migrating one DB to another DB.
+Migration is a process in which we can add some data to the Database,  design schema of DB, indexes etc. Migration scripts are run before starting the application. You can also use these scripts to migrate data from one database to another one.
 
-### Where do we have to create Migrations?
 
-Migrations are needed when an application needs some pre-loaded data for getting started. In Elevate services we need email templates, forms, and entities. This data is added to DB via migration which will be utilized by the frontend app.
-Migrations are created inside of the migration folder.
+### When do I need to Create Migrations?
+
+Migrations are needed when an application needs some pre-loaded data to get started. Elevate services need email templates, forms, and entities. This data is added to DB through migration which the frontend app can utilize.
+
+You can create Migrations inside the migration folder.
+
+Files for migration: Each service has a modules folder within which you can find a migration folder for creating a migration. If this migration folder is present in modules,  add the following line in the package.json file:  
+
 
 ## Commands for Migration in Elevate.
 

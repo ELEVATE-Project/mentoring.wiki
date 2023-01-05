@@ -33,16 +33,18 @@ To update API documentation, you need to
 | Mentoring | [https://github.com/ELEVATE-Project/mentoring/blob/master/src/api-doc/api-doc.yaml](https://github.com/ELEVATE-Project/mentoring/blob/master/src/api-doc/api-doc.yaml) |
 | Notification | [https://github.com/ELEVATE-Project/notification/blob/master/src/api-doc/api-doc.yaml](https://github.com/ELEVATE-Project/notification/blob/master/src/api-doc/api-doc.yaml) |
 
+After the changes are done, you can raise a Pull Request (PR).
 
 
 
 ### Postman Collection 
 
-Postman collection can be found inside src/api-doc, directly imported to the postman collection. It will also consist of env variables collection, which will be used across multiple API services.
+Postman collection is located in the folder: src/api-doc folder. directly imported to the pPostman collection. It will also consist of env variables collection, which will be used across multiple API services.
+
 
 ### How to generate API documentation files?
 
-To generate API documentation files we need an API specification file in YAML format it should be in the api-doc folder. For generating API docs we have used the redoc library.
+To generate API documentation files we need an API specification file in YAML format in the api-doc folder.  MentorED API documents can be generated using the redoc library.
 
 ## Command to generate API documentation
 

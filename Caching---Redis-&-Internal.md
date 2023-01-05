@@ -24,15 +24,7 @@ Internal and Redis caching is implemented with the help of an npm package called
  Module | Description |
 | --- | --- |
 | RedisConfig | This module has one function which needs to be called at the start of the microservice. To initialize the global Redis client, pass the Redis URL to this function as a parameter. |
-| RedisCache | This module has three functions for caching - set, delete and read cache from memory. 
-
-You need to pass Key in the read and delete functions to get cached data 
-
-In a set function, you need to pass two mandatory parameters, namely Key and Value. A third optional parameter is time, which specifies how long the data needs to be cached. If the time parameter is not specified, the cache will be stored for forever. 
-
-When the memory is full, the Redis eviction policy is used to clear memory. 
-
-Expiry time must be in seconds.
+| RedisCache | This module has three functions for caching - set, delete and read cache from memory. You need to pass Key in the read and delete functions to get cached data. In a set function, you need to pass two mandatory parameters, namely Key and Value. A third optional parameter is time, which specifies how long the data needs to be cached. If the time parameter is not specified, the cache will be stored for forever. When the memory is full, the Redis eviction policy is used to clear memory. Expiry time must be in seconds.
  |
 
 ### Entity

@@ -1,8 +1,17 @@
 
 ### What is API documentation?
 
-API documentation will consist of requests and sample responses of each API and postman collection of particular services. This API documentation can be seen by visiting the respective services link.
+API documentation aims to provide technical information and instructions required for integrating other applications with the MentorED platform. The information included in the documentation will consist of requests and sample responses of each API as well as a postman collection of services. You can access the API documentation by visiting the URL associated with the respective services.
 
+### API Document Source file
+
+The source content for API documentation, is maintained in a YAML file. The YAML file complies with OpenAPI version 3 specifications. Each request will have a unique response along with multiple scenarios such as response 200 or 400. 
+
+The Yaml file has 4 sections: info, servers, paths, and components (see the following table for more information)
+
+Table 1: YAML File Contents
+|  Yaml Section | What the Section Includes |
+| Info | A title, version, description, and contact information |
 
 ### Postman Collection 
 

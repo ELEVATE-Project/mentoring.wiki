@@ -10,7 +10,7 @@ The source content for API documentation, is maintained in a YAML file. The YAML
 The Yaml file has 4 sections: info, servers, paths, and components (see the following table for more information)
 
 Table 1: YAML File Contents
- Yaml Section | What the Section Includes |
+ Yaml Section  | What the Section Includes |
 | --- | --- |
 | Info | A title, version, description, and contact information |
 | Servers | Information on the development server and local server URLs|

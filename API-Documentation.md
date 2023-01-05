@@ -13,6 +13,25 @@ Table 1: YAML File Contents
  Yaml Section | What the Section Includes |
 | --- | --- |
 | Info | A title, version, description, and contact information |
+| Servers | Information on the development server and local server URLs|
+| Paths | List of API endpoints, a description of API specifications, and different parameters required to make an API call. Also includes a request body and responses which will refer to different components in the components section.|
+| Components | All request bodies and response result structures for each API. |
+
+For more information on API documentation, see: https://redocly.com/docs/
+
+### Changes in API documentation
+
+If APIs are updated or new APIs are added to services,  you must update api the API documentation. 
+
+To update API documentation, you need to 
+1. Update YAML files in associated with each service (see the Table 2 for more details).
+2. Update the Postman collection available in the src/api-doc folder of each service. 
+
+ Service | YAML file |
+| --- | --- |
+| Users | [https://github.com/ELEVATE-Project/user/blob/master/src/api-doc/api-doc.yam](https://github.com/ELEVATE-Project/user/blob/master/src/api-doc/api-doc.yaml) |
+
+
 
 ### Postman Collection 
 

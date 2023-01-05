@@ -2,29 +2,29 @@
 
 ### What is caching?
 
-A cache is a hardware or software component that stores data so that future requests for that data can be served faster. The data stored in a cache might be the result of an earlier computation or a copy of data stored elsewhere.
-In mentoring services, all the necessary data which are used frequently will be cached in Redis and the Internal cache.
+A cache is a hardware or software component that stores data so that future requests for that data can be served faster. The data stored in a cache might be the result of an earlier computation or a copy of data stored elsewhere. In mentoring services, all the necessary data which are used frequently will be cached in Redis and the Internal cache.
 
 
 ### What is hit and miss in caching?
 
-A cache miss occurs when a cache doesn't have the requested data in its memory. Meanwhile, a hit is when a cache successfully finds the requested data, satisfying the search query. 
+A cache miss occurs when a cache does not have the requested data in its memory. Meanwhile, a hit is when a cache successfully finds the requested data, satisfying the search query. 
 
 
 
 ## How Caching is implemented in Elevate services?
 
-In Elevate services caching is implemented in 3 features 
-Form version cache (Internal cache)
-Entity (Internal cache)
-Mentor Profile (Redis)
+Caching Implementation
+
+Internal and Redis caching is implemented with the help of an npm package called elevate-node-cache. This package exports 3 modules. 
+1. RedisConfig
+1. RedisCache
+1. InternalCache
 
 
+Attempt | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 | #11
+--- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |---
+Seconds | 301 | 283 | 290 | 286 | 289 | 285 | 287 | 287 | 272 | 276 | 269
 
-### Form version cache
-
-In Elevate services, form services are consumed by the front-end application. Mainly there are 3 forms used by App. Each form has a version and this version will be updated once the form is updated.
-The front-end application will be using a cache to store form data along with its version. If the form gets updated then its version will change and an API request will be sent to backend services for the latest data. It's limited and frequently used data that will be in the internal cache to serve faster and better. 
 
 ### Entity
 

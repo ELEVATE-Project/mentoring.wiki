@@ -30,6 +30,9 @@ To update API documentation, you need to
  Service | YAML file |
 | --- | --- |
 | Users | [https://github.com/ELEVATE-Project/user/blob/master/src/api-doc/api-doc.yam](https://github.com/ELEVATE-Project/user/blob/master/src/api-doc/api-doc.yaml) |
+| Mentoring | [https://github.com/ELEVATE-Project/mentoring/blob/master/src/api-doc/api-doc.yaml](https://github.com/ELEVATE-Project/mentoring/blob/master/src/api-doc/api-doc.yaml) |
+| Notification | [https://github.com/ELEVATE-Project/notification/blob/master/src/api-doc/api-doc.yaml](https://github.com/ELEVATE-Project/notification/blob/master/src/api-doc/api-doc.yaml) |
+
 
 
 

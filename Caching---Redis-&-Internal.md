@@ -25,12 +25,7 @@ Internal and Redis caching is implemented with the help of an npm package called
 | --- | --- |
 | RedisConfig | This module has one function which needs to be called at the start of the microservice. To initialize the global Redis client, pass the Redis URL to this function as a parameter. |
 | RedisCache | This module has three functions for caching - set, delete and read cache from memory. You need to pass Key in the read and delete functions to get cached data. In a set function, you need to pass two mandatory parameters, namely Key and Value. A third optional parameter is time, which specifies how long the data needs to be cached. If the time parameter is not specified, the cache will be stored for forever. When the memory is full, the Redis eviction policy is used to clear memory. Expiry time must be in seconds.|
-| InternalCache | This module has four functions for caching and initialization. 
-* init function: Call this function at the start of an application and pass the Expiry time for the cache. 
-* Set: Pass a Key and Value to set the cache. The function will use the default time, which is initialized at the start of an application.
-* Read: Pass the Key of cache to read the cache.
-* Delete: Pass the Key of cache to delete the cache.
-In the internal cache, you cannot modify the expiry time of a cache as it will get initialized at the start of an application. To change the expiry time of the cache,  you need to update in env “INTERNAL_CACHE_EXP_TIME”. 
+| InternalCache | This module has four functions for caching and initialization. * init function: Call this function at the start of an application and pass the Expiry time for the cache. * Set: Pass a Key and Value to set the cache. The function will use the default time, which is initialized at the start of an application.* Read: Pass the Key of cache to read the cache.* Delete: Pass the Key of cache to delete the cache.In the internal cache, you cannot modify the expiry time of a cache as it will get initialized at the start of an application. To change the expiry time of the cache,  you need to update in env “INTERNAL_CACHE_EXP_TIME”. 
 Expiry time must be specified in seconds. |
 ### Entity
 
